@@ -278,7 +278,25 @@ export default function FinorixClone() {
   const isUp = priceChange >= 0;
   
   return (
-    
+    <div className="min-h-screen bg-slate-950 text-white">
+      {/* Header - Finorix Style */}
+      <div className="bg-slate-900 border-b border-slate-800 p-4">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <h1 className="text-2xl font-bold text-blue-400">⚡ FINORIX</h1>
+            <Badge variant={isConnected ? "default" : "destructive"} className="text-xs">
+              {isConnected ? "🟢 LIVE" : "🔴 CONNECTING"}
+            </Badge>
+          </div>
+          
+          <div className="flex items-center gap-4">
+            <div className="text-right">
+              <div className="text-sm text-slate-400">Next Candle</div>
+              <div className="text-lg font-mono">{String(timeLeft).padStart(2, '0')}s</div>
+            </div>
+          </div>
+        </div>
+      </div>
       
       <div className="max-w-7xl mx-auto p-4 grid lg:grid-cols-4 gap-4">
         {/* Chart Section */}
@@ -433,7 +451,7 @@ export default function FinorixClone() {
       {/* Footer Disclaimer */}
       <div className="border-t border-slate-800 mt-8 p-4">
         <div className="max-w-7xl mx-auto text-center text-xs text-slate-500">
-          ⚠️ <strong >Risk Warning:</strong> This is an educational tool. Real trading involves risk of loss. 
+          ⚠️ <strong>Risk Warning:</strong> This is an educational tool. Real trading involves risk of loss. 
           Finorix signals are for analysis purpose only, not financial advice.
         </div>
       </div>
